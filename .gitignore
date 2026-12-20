@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Runtime state and logs
+data/
+logs/
+*.log
+state.json
+
+# Generated plugin packages
+*.moext
+*.xpi
+*.zip
+
+# Local configuration and secrets
+config.json
+.env
+.env.*
+_b*.txt
+*.key
+*.pem
+
+# Editor / OS artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

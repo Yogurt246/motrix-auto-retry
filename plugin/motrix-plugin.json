@@ -1,0 +1,90 @@
+{
+  "$schema": "https://motrix.app/schemas/plugin/v1.json",
+  "manifestVersion": 1,
+  "id": "local.auto-retry",
+  "name": "自动重试失败任务",
+  "version": "1.0.0",
+  "description": "监控 Motrix 中失败的任务，通过本地重试服务自动重新下载。",
+  "author": "local",
+  "license": "MIT",
+  "categories": ["productivity"],
+  "engines": {
+    "motrix": ">=2.4.0 <3.0.0"
+  },
+  "main": "dist/plugin.js",
+  "requestedHeapMB": 32,
+  "permissions": ["http", "storage", "notify"],
+  "hostPermissions": ["*://*/*"],
+  "activationEvents": ["onStartup", "onTaskType:http"],
+  "contributes": {
+    "hooks": {
+      "beforeCreate": {
+        "role": "enrich"
+      },
+      "onError": {
+        "role": "enrich"
+      }
+    },
+    "commands": [
+      {
+        "id": "local.auto-retry.scan",
+        "title": "立即扫描失败任务",
+        "public": true,
+        "argsSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "resultSchema": {
+          "type": "object",
+          "properties": {
+            "ok": { "type": "boolean" },
+            "queued": { "type": "integer" },
+            "message": { "type": "string" }
+          },
+          "required": ["ok"],
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "local.auto-retry.status",
+        "title": "查看自动重试状态",
+        "public": true,
+        "argsSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "resultSchema": {
+          "type": "object",
+          "properties": {
+            "ok": { "type": "boolean" },
+            "message": { "type": "string" }
+          },
+          "required": ["ok"],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "configuration": {
+      "title": "自动重试设置",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "helperUrl": {
+            "type": "string",
+            "default": "http://127.0.0.1:16801",
+            "title": "重试服务地址",
+            "description": "本地 retry_service.py 的 HTTP 地址"
+          },
+          "notifyOnError": {
+            "type": "boolean",
+            "default": false,
+            "title": "重试服务未启动时显示通知",
+            "description": "避免每个失败任务都弹通知，默认关闭"
+          }
+        }
+      }
+    }
+  }
+}

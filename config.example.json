@@ -1,0 +1,17 @@
+{
+  "port": 16801,
+  "interval": 90,
+  "maxAttempts": 5,
+  "baseDelay": 300,
+  "maxDelay": 3600,
+  "scanInterval": 120,
+  "maxPerScan": 5,
+  "minGap": 40,
+  "aria2MaxTries": 1,
+  "rpcTimeout": 20,
+  "stateFile": "data/state.json",
+  "logFile": "logs/retry-service.log",
+  "apiToken": "",
+  "useProxy": false,
+  "verifyDelay": 3
+}
